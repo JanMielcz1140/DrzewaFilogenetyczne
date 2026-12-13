@@ -1,5 +1,7 @@
 import argparse
 
+from core import czytaj_drzewo
+
 def main() -> str:
     parser = argparse.ArgumentParser(prog="PhyloTree")
     input_group = parser.add_mutually_exclusive_group(required=True)
@@ -15,8 +17,8 @@ def main() -> str:
 
     if args.file:#Wpuszczanie drzewa do czytaj_drzewo
         with open(args.file, encoding="utf-8") as tree_file:
-            return tree_file.read()
-    return args.tree
+            return czytaj_drzewo(tree_file.read())
+    return czytaj_drzewo(args.tree)
 
 
 if __name__ == "__main__":
