@@ -54,3 +54,22 @@ def parsuj_drzewo(drzewo: str):
         słownik[para] = dzieci
 
     return słownik
+
+def ścieżka_do_liścia(drzewo: str, liść: str):
+    if not liść:
+        raise ValueError("Liść nie może być pusty.")
+    słownik = parsuj_drzewo(drzewo)
+    ścieżka = [liść]
+    korzeń = [x for x in słownik][-1] # Ostatni klucz to korzeń drzewa
+
+    def znajdź_ścieżkę(aktualny_węzeł):
+        for węzeł, dzieci in słownik.items():
+            if aktualny_węzeł in dzieci:
+                ścieżka.append(węzeł)
+                return
+        raise ValueError("Nie ma liścia w drzewie.")
+
+    while ścieżka[-1] != korzeń:
+        znajdź_ścieżkę(ścieżka[-1])
+
+    return ścieżka[::-1]  # Odwrócenie kolejności, aby uzyskać ścieżkę od korzenia do liścia
