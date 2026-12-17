@@ -73,3 +73,34 @@ def ścieżka_do_liścia(drzewo: str, liść: str):
         znajdź_ścieżkę(ścieżka[-1])
 
     return ścieżka[::-1]  # Odwrócenie kolejności, aby uzyskać ścieżkę od korzenia do liścia
+
+def zmień_nazwę_liścia(drzewo: str, stara_nazwa: str, nowa_nazwa: str):
+    if (not stara_nazwa or not nowa_nazwa):
+        raise ValueError("Nazwy nie mogą być puste.")
+
+    if stara_nazwa == nowa_nazwa:
+        raise ValueError("Nowa nazwa liścia musi być różna od starej nazwy.")
+
+    słownik = parsuj_drzewo(drzewo)
+    znaleziono = False
+
+    for węzeł, dzieci in słownik.items():
+        if stara_nazwa in dzieci:
+            indeks = dzieci.index(stara_nazwa)
+            dzieci[indeks] = nowa_nazwa
+            znaleziono = True
+            break
+
+    if not znaleziono:
+        raise ValueError("Nie znaleziono liścia o podanej nazwie w drzewie.")
+
+    # Odtworzenie drzewa Newick zaktualizowanego słownika
+    def odtwórz_drzewo(węzeł):
+        if węzeł not in słownik:
+            return węzeł  # Liść
+        dzieci = [odtwórz_drzewo(dziecko) for dziecko in słownik[węzeł]]
+        return f"({','.join(dzieci)})"
+
+    korzeń = [x for x in słownik][-1]  # Ostatni klucz to korzeń drzewa
+    nowe_drzewo = odtwórz_drzewo(korzeń) + ";"
+    return czytaj_drzewo(nowe_drzewo)

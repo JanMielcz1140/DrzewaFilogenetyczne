@@ -1,6 +1,6 @@
 import argparse
 
-from core import czytaj_drzewo, parsuj_drzewo, znajdz_sciezke_do_liscia
+from core import czytaj_drzewo, parsuj_drzewo, zmień_nazwę_liścia, ścieżka_do_liścia
 
 def main() -> str:
     parser = argparse.ArgumentParser(prog="PhyloTree")
@@ -18,9 +18,8 @@ def main() -> str:
     if args.file:#Wpuszczanie drzewa do czytaj_drzewo
         with open(args.file, encoding="utf-8") as tree_file:
             return czytaj_drzewo(tree_file.read())
-    #return czytaj_drzewo(args.tree)
 
-    return print(parsuj_drzewo(args.tree))
+    return czytaj_drzewo(args.tree)
 
 
 if __name__ == "__main__":
