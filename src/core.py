@@ -36,16 +36,21 @@ def parsuj_drzewo(drzewo: str):
     słownik = {}
 
     for para in pary:
-        zawarte_pary = [
-            dziecko
-            for dziecko in pary
-            if dziecko != para and dziecko in para
-        ]
-        tekst_bez_poddrzew = para
-        for poddrzewo in sorted(zawarte_pary, key=len, reverse=True):
-            tekst_bez_poddrzew = tekst_bez_poddrzew.replace(poddrzewo, ",", 1)
+        zawartość = para[1:-1]
+        dzieci = []
+        początek = 0
+        poziom = 0
 
-        dzieci = zawarte_pary + re.findall(r"[A-Za-z]+", tekst_bez_poddrzew)
+        for indeks, znak in enumerate(zawartość):
+            if znak == "(":
+                poziom += 1
+            elif znak == ")":
+                poziom -= 1
+            elif znak == "," and poziom == 0:
+                dzieci.append(zawartość[początek:indeks].strip())
+                początek = indeks + 1
+
+        dzieci.append(zawartość[początek:].strip())
         słownik[para] = dzieci
 
     return słownik
