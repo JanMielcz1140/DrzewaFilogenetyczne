@@ -19,7 +19,7 @@ def main() -> str:
         with open(args.file, encoding="utf-8") as tree_file:
             return czytaj_drzewo(tree_file.read())
 
-    return czytaj_drzewo(args.tree)
+    return print(zmień_nazwę_liścia(args.tree, " H"," Z "))
 
 
 if __name__ == "__main__":
