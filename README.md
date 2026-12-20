@@ -26,6 +26,10 @@ program wymaga podania **dokładnie jednej** opcji wejściowej (`-t` albo `-f`):
   ```bash
   python3 src/cli.py -f in.txt -o a -n z
   ```
+* parsowanie za pomocą własnego parsera (domyślnie parser z biopythona):
+  ```bash
+  python3 src/cli.py -f in.txt -p
+  ```
 * zapis interaktywnej wizualizacji drzewa do pliku html:
   ```bash
   python3 src/cli.py -f in.txt --output out
@@ -41,6 +45,13 @@ program wymaga podania **dokładnie jednej** opcji wejściowej (`-t` albo `-f`):
 * `src/core.py` — własny parser newick budujący słownik poddrzew, walidacja formatu, wyznaczanie ścieżki do liścia oraz zmiana etykiety liścia.
 * `src/phylo_parser.py` — alternatywny parser wykorzystujący `bio.phylo` z biblioteki biopython, zwracający tę samą strukturę słownika.
 * `src/visualizer.py` — obsługa wypisywania na `stdout` oraz eksportu wizualizacji do html (`networkx` + `plotly`).
+
+## założenia projektu
+
+* Drzewo Newick, które przyjmujemy nie zawiera etykiet, długości krawędzi, ani pustych nazw.
+* Nazwy liści mogą składać się tylko ze słów zawierających litery angielskiego alfabetu (w tym pojedyncze litery).
+* Nie ma liści o tych samych nazwach. Jest to też uwzględnione przy zmianie nazwy liścia, nie pozwalając na duplikaty.
+* Parser biopythona finalnie zwraca drzewo w takim samym formacie co własny parser.
 
 ## testy jednostkowe
 
