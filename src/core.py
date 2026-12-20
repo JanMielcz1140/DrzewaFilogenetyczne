@@ -25,6 +25,18 @@ def czytaj_drzewo(drzewo: str):
 
     return drzewo
 
+'''
+Drzewo po sparsowaniu (w obydwu przypadkach) ma następującą strukturę:
+{
+    "Węzeł1": ["Dziecko1", "Dziecko2", ..., "DzieckoN"],
+    "Węzeł2": ["Dziecko1", "Dziecko2", ..., "DzieckoN"],
+    ...
+}
+Pamiętając o tym że węzeł może być też dzieckiem innego węzła.
+Inaczej
+W słowniku, kluczami są węzły drzewa a wartościami ich BEZPOŚREDNIE dzieci.
+'''
+
 def parsuj_drzewo(drzewo: str):
     drzewo_Newick = czytaj_drzewo(drzewo).strip()
     pary = []
@@ -59,6 +71,7 @@ def parsuj_drzewo(drzewo: str):
 
     return słownik
 
+'''
 def ścieżka_do_liścia(drzewo: str, liść: str):
     liść = liść.strip()
     if not liść:
@@ -77,9 +90,10 @@ def ścieżka_do_liścia(drzewo: str, liść: str):
     while ścieżka[-1] != korzeń:
         znajdź_ścieżkę(ścieżka[-1])
 
-    return ścieżka[::-1]  # Odwrócenie kolejności, aby uzyskać ścieżkę od korzenia do liścia
+    return ścieżka[::-1]  # Odwrócenie kolejności, aby uzyskać ścieżkę od korzenia do liścia 
+'''
 
-def zmień_nazwę_liścia(drzewo: str, stara_nazwa: str, nowa_nazwa: str): #check nazwy żeby składały się tylko z liter
+def zmień_nazwę_liścia(drzewo: str, stara_nazwa: str, nowa_nazwa: str):
     stara_etykieta = stara_nazwa.strip()
     nowa_etykieta = nowa_nazwa.strip()
     if not re.match(r"^[A-Za-z]+$", stara_etykieta) or not re.match(r"^[A-Za-z]+$", nowa_etykieta):
